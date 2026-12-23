@@ -28,7 +28,9 @@ public class HTTPMonitoringInterceptor implements HandlerInterceptor {
     private static final String startTimeKey = "startTime";
     @Autowired
     ResourceMappings mappings;
-    @Autowired
+    // Spring Data REST only provides a JpaHelper when JPA is on the classpath (it isn't here: Mongo), and
+    // Spring 5 refuses to inject its empty placeholder into a required field.
+    @Autowired(required = false)
     JpaHelper jpaHelper;
     @Autowired
     RepositoryRestConfiguration repositoryConfiguration;
